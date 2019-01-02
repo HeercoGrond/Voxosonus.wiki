@@ -72,7 +72,7 @@ model.removeTags(tags: [Tag(tagname: "decision_replies"), Tag(tagname: "acknowle
 Verifies whether or not the SpeechRecognizer is ready to activate.  
 
 **Usage**
-```
+```Swift
 var model = Voxosonus()
 print(model.isReady()) // "True" or "False" 
 ```
@@ -82,7 +82,7 @@ print(model.isReady()) // "True" or "False"
 Change the language identifier used for the SpeechRecognizer. The default is "en-US". 
 
 **Usage**
-```
+```Swift
 var model = Voxosonus()
 model.changeIdentifier(identifier: "en-GB")
 ``` 
@@ -92,7 +92,7 @@ model.changeIdentifier(identifier: "en-GB")
 Change the length of time the SpeechRecognizer will listen for input from speech in seconds. The default is 4 seconds.
 
 **Usage**
-```
+```Swift
 var model = Voxosonus()
 model.setListenTime(deadlineTimer: 10)
 ``` 
@@ -102,7 +102,7 @@ model.setListenTime(deadlineTimer: 10)
 Analyze existing sentence, in case voice recognition is not needed. Make sure you have subscribed tags or this will simply not output anything since it'll have no tags to compare to.
 
 **Usage**
-```
+```Swift
 class SomeClass: VoxosonusDelegate {  
     override func init() { 
         var model = Voxosonus()
@@ -121,7 +121,7 @@ class SomeClass: VoxosonusDelegate {
 Start speech recognition.
 
 **Usage**
-```
+```Swift
 var model = Voxosonus()
 model.startListening()
 ```   
@@ -131,7 +131,7 @@ model.startListening()
 Clean all subscribed tags in the LanguageAnalyzer.
 
 **Usage**
-```
+```Swift
 var model = Voxosonus()
 model.cleanTags()
 ```     
@@ -143,16 +143,17 @@ model.cleanTags()
 Protocol impementing the labelFound function for use in your application once the loop has been completed. Returns a string based label.
 
 **Usage**
-```
+```Swift
 class SomeClass: VoxosonusDelegate {  
     override func init() { 
         var model = Voxosonus()
         model.delegate = self
+        model.subscribeTag(tag: Tag("decision_replies"))
         model.analyze("Yes, this is an acknowledgement sentence!")
     }
 
-    func labelFound(label: String){
-        print(label) //"decision_replies"
+    func labelFound(label: Tag){
+        print(label.value) //"decision_replies"
     }
 }
 ```
